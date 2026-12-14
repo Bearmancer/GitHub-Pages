@@ -22,13 +22,10 @@ Each course directory holds an `index.html` landing page and a `lessons/` folder
 
 | Directory                 | Course                        | Subject      | Covers                                                                                                |
 | ------------------------- | ----------------------------- | ------------ | ----------------------------------------------------------------------------------------------------- |
-| `ai-debt-yields-eisman/`  | Ai Debt Yields Eisman         | Finance      | AI infrastructure debt, US and sovereign yields, and the French sovereign debt crisis                 |
 | `ark-nova/`               | Ark Nova                      | Board gaming | the Ark Nova board game; also holds `reference/` (cheat sheet, game glossary, icon reference)         |
 | `cannabis/`               | Cannabis                      | Health       | one chapter per substance: cannabis, psilocybin, MDMA, ketamine, LSD, ibogaine, and DMT and ayahuasca |
-| `hitler-vienna-years/`    | Hitler Vienna Years           | History      | Vienna before the flight to Munich                                                                    |
 | `kant-ethics/`            | Kant and the Rivals of Ethics | Philosophy   | Kant set against rival accounts of moral action                                                       |
 | `the-soph-family/`        | The Soph Family               | Etymology    | the etymology of the "soph" word family                                                               |
-| `vietnam-deja-vu/`        | Vietnam Deja Vu               | History      | Vietnam history                                                                                       |
 | `what-comedy-means/`      | What Comedy Means             | Philosophy   | the shape, permission and rules of comedy, with Kant                                                  |
 | `jk-rowling-trans-views/` | J.K. Rowling and Trans People | History      | documented statements on trans people, 2017–2026, with a corrections register                         |
 
