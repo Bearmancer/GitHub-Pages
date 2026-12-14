@@ -1,27 +1,5 @@
 window.COURSE_INDEX = [
 	{
-		"id": "ai-debt-yields-eisman",
-		"label": "Ai Debt Yields Eisman",
-		"href": "ai-debt-yields-eisman/index.html",
-		"chapters": [{
-			"id": "ch1",
-			"label": "1 · Corporate Earnings Divergence",
-			"href": "ai-debt-yields-eisman/lessons/01-ch1-corporate-earnings-divergence.html",
-		}, {
-			"id": "ch2",
-			"label": "2 · The AI Infrastructure Debt Problem",
-			"href": "ai-debt-yields-eisman/lessons/02-ch2-the-ai-infrastructure-debt-problem.html",
-		}, {
-			"id": "ch3",
-			"label": "3 · United States Debt and Global Sovereign Yields",
-			"href": "ai-debt-yields-eisman/lessons/03-ch3-united-states-debt-and-global-sovereign-yields.html",
-		}, {
-			"id": "ch4",
-			"label": "4 · The French Sovereign Debt Crisis",
-			"href": "ai-debt-yields-eisman/lessons/04-ch4-the-french-sovereign-debt-crisis.html",
-		}],
-	},
-	{
 		"id": "ark-nova",
 		"label": "Ark Nova",
 		"href": "ark-nova/index.html",
@@ -82,20 +60,6 @@ window.COURSE_INDEX = [
 			{ "id": "ch6", "label": "6 · Ibogaine", "href": "cannabis/lessons/06-ch6-ibogaine.html" },
 			{ "id": "ch7", "label": "7 · DMT and ayahuasca", "href": "cannabis/lessons/07-ch7-dmt-and-ayahuasca.html" },
 		],
-	},
-	{
-		"id": "hitler-vienna-years",
-		"label": "Hitler Vienna Years",
-		"href": "hitler-vienna-years/index.html",
-		"chapters": [{
-			"id": "ch1",
-			"label": "1 · Fin-de-Siècle Vienna and the Young Bohemian",
-			"href": "hitler-vienna-years/lessons/01-ch1-fin-de-si-cle-vienna-and-the-young-bohemian.html",
-		}, {
-			"id": "ch2",
-			"label": "2 · Political Influences, the Men's Home, and the Flight to Munich",
-			"href": "hitler-vienna-years/lessons/02-ch2-political-influences-destitution-and-the-men-s-home.html",
-		}],
 	},
 	{
 		"id": "jk-rowling-trans-views",
@@ -204,12 +168,6 @@ window.COURSE_INDEX = [
 		}, { "id": "ch6", "label": "6 · The Whole Map", "href": "the-soph-family/lessons/06-ch6-the-whole-map.html" }],
 	},
 	{
-		"id": "vietnam-deja-vu",
-		"label": "Vietnam Deja Vu",
-		"href": "vietnam-deja-vu/index.html",
-		"chapters": [{ "id": "ch1", "label": "1 · 1858–1961", "href": "vietnam-deja-vu/lessons/01-ch1-deja-vu.html" }],
-	},
-	{
 		"id": "what-comedy-means",
 		"label": "What Comedy Means",
 		"href": "what-comedy-means/index.html",
@@ -226,11 +184,6 @@ window.COURSE_INDEX = [
 			"label": "3 · Kant: The Rule You Act On",
 			"href": "what-comedy-means/lessons/03-ch3-kant-the-rule-you-act-on.html",
 		}, { "id": "ch4", "label": "4 · The Bill", "href": "what-comedy-means/lessons/04-ch4-the-bill.html" }],
-	},
-	{
-		"id": "answer-bernie-sanders-criticisms",
-		"label": "Documented Criticisms of Bernie Sanders Beyond Politics",
-		"href": "answers/answer-bernie-sanders-criticisms.html",
 	},
 	{
 		"id": "answer-shivaji-memory-and-reality",
