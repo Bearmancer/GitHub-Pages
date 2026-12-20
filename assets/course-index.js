@@ -87,4 +87,9 @@ window.COURSE_INDEX = [
 			"href": "what-comedy-means/lessons/03-ch3-kant-the-rule-you-act-on.html",
 		}, { "id": "ch4", "label": "4 · The Bill", "href": "what-comedy-means/lessons/04-ch4-the-bill.html" }],
 	},
+	{
+		"id": "answer-sony-columbia-cbs-rca-victor-who-owns-which-label",
+		"label": "Sony, Columbia, CBS, RCA, Victor: who owns which label",
+		"href": "answers/answer-sony-columbia-cbs-rca-victor-who-owns-which-label.html",
+	},
 ];
