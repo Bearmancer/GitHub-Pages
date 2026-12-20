@@ -1,7 +1,7 @@
 """Rebuild the home page and site feed from the published pages.
 
 uv run build.py          write index.html and assets/course-index.js
-uv run build.py --check  fail on stale output or broken local links
+uv run build.py --check  fail on stale output, broken local links or course table drift
 """
 
 import html
@@ -47,22 +47,27 @@ def entry(page: Path, ident: str) -> dict:
     return {"id": ident, "label": heading(page), "href": page.relative_to(ROOT).as_posix()}
 
 
-def chapter(page: Path) -> dict:
-    match = re.match(r"(\d+)-(ch\d+)-", page.name)
-    if not match:
-        sys.exit(f"lesson name must look like 01-ch1-slug.html: {page.relative_to(ROOT)}")
-    item = entry(page, match[2])
-    item["label"] = f"{int(match[1])} · {item['label']}"
+def lesson(page: Path) -> dict:
+    """Feed entry for one chapter: course lessons are 01-ch1-slug.html, teach lessons are 0001-slug.html."""
+    learn = re.match(r"(\d+)-(ch\d+)-", page.name)
+    teach = re.match(r"(\d{4})-", page.name)
+    if learn:
+        item = entry(page, learn[2])
+    elif teach:
+        item = entry(page, f"ch{int(teach[1])}")
+    else:
+        sys.exit(f"lesson name must look like 01-ch1-slug.html (course) or 0001-slug.html (teach): {page.relative_to(ROOT)}")
+    item["label"] = f"{int(teach[1] if teach else learn[1])} · {item['label']}"
     return item
 
 
 def pieces() -> list[tuple[str, dict]]:
-    """(subject, feed entry) for each course, then each listed answer."""
+    """(subject, feed entry) for each course or teach piece, then each listed answer."""
     found = []
     for index in sorted(ROOT.glob("*/index.html")):
         folder = index.parent
         item = entry(index, folder.name)
-        item["chapters"] = [chapter(p) for p in sorted(folder.glob("lessons/*.html"))]
+        item["chapters"] = [lesson(p) for p in sorted(folder.glob("lessons/*.html"))]
         found.append((meta(index, "subject") or "Other", item))
     for page in sorted(ROOT.glob("answers/*.html")):
         if meta(page, "robots") != "noindex":
@@ -95,6 +100,8 @@ def render_hub(found: list[tuple[str, dict]]) -> str:
 def broken_links() -> list[str]:
     broken = []
     for page in ROOT.rglob("*.html"):
+        if ROOT / "assets" in page.parents:
+            continue  # assets/*.html are templates (lesson.stencil.html), not published pages
         for link in re.findall(r'\s(?:href|src)="([^"#?]+)', read(page)):
             if re.match(r"[a-z]+:|//", link):
                 continue
@@ -103,11 +110,23 @@ def broken_links() -> list[str]:
     return broken
 
 
+def stale_courses() -> list[str]:
+    text = read(ROOT / "CLAUDE.md")
+    listed: set[str] = set()
+    for section in ("Courses", "Teach pages"):
+        match = re.search(rf"^## {section}\n(.*?)(?=^## |\Z)", text, re.M | re.S)
+        if not match:
+            return [f"CLAUDE.md: missing {section} section"]
+        listed |= set(re.findall(r"^\|\s*`([^`/]+)/`", match[1], re.M))
+    present = {index.parent.name for index in ROOT.glob("*/index.html")}
+    return [f"CLAUDE.md: stale course row: {name}/" for name in sorted(listed - present)] + [f"CLAUDE.md: missing course row: {name}/" for name in sorted(present - listed)]
+
+
 def main() -> None:
     found = pieces()
     outputs = {FEED: formatted(FEED, render_feed(found)), HUB: formatted(HUB, render_hub(found))}
     check = "--check" in sys.argv[1:]
-    problems = []
+    problems = stale_courses()
     for path, text in outputs.items():
         if read(path) == text:
             continue

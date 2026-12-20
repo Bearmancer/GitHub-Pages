@@ -1,48 +1,21 @@
 <!DOCTYPE html>
 <html lang="en" data-size="M">
 	<head>
-		<meta charset="utf-8" />
-		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<script>
+		try {
+			var t = localStorage.getItem("theme");
+			if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+		} catch (e) {}
+		</script>
 		<title>Sony, Columbia, CBS, RCA, Victor: who owns which label</title>
-		<meta name="subject" content="Music" />
-		<link rel="stylesheet" href="../assets/lesson.css" />
+		<link rel="stylesheet" href="../assets/lesson.css">
+		<meta name="subject" content="Music">
 	</head>
 
 	<body>
-		<header class="A-bar">
-			<div class="row">
-				<label class="grp"><span class="lbl">Topic</span><select
-						aria-label="Topic"
-						data-topic
-						data-current="answer-sony-columbia-cbs-rca-victor-who-owns-which-label"
-					>
-					</select></label>
-				<span class="sep" aria-hidden="true"></span>
-				<div class="type-panel">
-					<span class="aa" aria-hidden="true">Aa</span>
-					<select aria-label="Font" data-font-select>
-						<option>Literata</option>
-						<option>Source Serif 4</option>
-						<option>Newsreader</option>
-						<option>Crimson Pro</option>
-						<option>EB Garamond</option>
-						<option>Merriweather</option>
-						<option>Lora</option>
-						<option>Libre Baskerville</option>
-						<option>Atkinson Hyperlegible</option>
-						<option>Inter</option>
-						<option>IBM Plex Sans</option>
-						<option selected>Charter</option>
-					</select>
-					<select aria-label="Size" data-size-select>
-						<option>S</option>
-						<option selected>M</option>
-						<option>L</option>
-						<option>XL</option>
-					</select>
-				</div>
-			</div>
-		</header>
+		<header class="A-bar"></header>
 		<h1>Sony, Columbia, CBS, RCA, Victor: who owns which label</h1>
 		<p class="surtitle">2026-10-06</p>
 		<p>
