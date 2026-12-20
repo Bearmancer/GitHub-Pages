@@ -455,6 +455,7 @@ ol.tight li {
 
 .A-bar .row {
 	max-width: 46rem;
+	min-width: 0;
 	margin: 0 auto;
 	padding: 0.45rem 2.5rem;
 	display: flex;
@@ -469,6 +470,8 @@ ol.tight li {
 	display: flex;
 	align-items: center;
 	gap: 0.4rem;
+	min-width: 0;
+	max-width: 100%;
 }
 
 .A-bar .grp[hidden] {
@@ -479,6 +482,7 @@ ol.tight li {
 	font-size: var(--size-kicker);
 	letter-spacing: 0.07em;
 	color: var(--ink-soft);
+	white-space: nowrap;
 }
 
 .A-bar .sep {
@@ -491,6 +495,9 @@ ol.tight li {
 	display: flex;
 	align-items: center;
 	gap: 0.4rem;
+	flex-wrap: wrap;
+	min-width: 0;
+	max-width: 100%;
 	margin-left: auto;
 }
 
@@ -519,6 +526,7 @@ button {
 [data-theme-toggle] {
 	font-family: var(--font-ui);
 	font-size: var(--size-nav);
+	white-space: nowrap;
 }
 
 /* Diagram: legend rows, node text */

@@ -17,8 +17,8 @@ The site publishes independent pieces (courses, findings, verdicts) that must st
 - The generator reads a piece's name from its `<h1>`, its hub section from `<meta name="subject">` (`Other` when absent), and chapter order from lesson filenames (`01-ch1-slug.html`).
 - Ledgers and raw research state live outside the repository (`~/.rigor`); only published artifacts are tracked here.
 - No markdown plans, drafts or dossiers are tracked; standing decisions are ADRs in `docs/adr/`.
-- Removing a piece purges it: delete its directory and every reference to it. Keep generator support for a valid piece type such as `answers/` even when it is empty; having no entries today is not a reason to delete the code.
+- Removing a piece purges that piece only: delete its directory or page and every reference to it. Page types are not purge targets: course pages (`<course>/index.html` and `lessons/`), answer and verdict pages (`answers/`, including `noindex` handling), and their generator, shell and style support stay even when no pieces of a type exist today.
 
 ## Consequences
 
-Adding or removing a piece means changing its files, purging references (including the root `CLAUDE.md` course table when a course is removed), then running `uv run build.py`. `uv run build.py --check` fails on stale output, broken local links, or a course table that disagrees with the directories on disk. A publisher must run the generator inside a full clone, never from a single piece's render directory. Removing a piece never breaks another.
+Adding or removing a piece means changing its files, purging references to that piece (including its root `CLAUDE.md` course row when a course is removed), then running `uv run build.py`. Removing a piece never removes a page type or its support. `uv run build.py --check` fails on stale output, broken local links, or a course table that disagrees with the directories on disk. A publisher must run the generator inside a full clone, never from a single piece's render directory. Removing a piece never breaks another.

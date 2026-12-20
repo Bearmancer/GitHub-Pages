@@ -54,7 +54,9 @@ Short findings and verdict pages live as `answers/<slug>.html` (`answer-*.html` 
 
 ## Deleting a piece
 
-Purge references to what is gone, never keep tombstones. When a course or page is removed, delete its directory and every reference to it in the same change: its rows in this file, ADR text, hub tables, feed entries and links. Then run `uv run build.py` and `uv run build.py --check` (both must exit 0). Distinguish a removed piece from an empty valid category: keep generator support such as `answers/` (and its noindex handling) when no entries exist today; missing entries do not make valid code or its docs bloat.
+Prune pieces, never page types. A piece is one published course or one answer page; when a piece is removed, delete its directory or file and every reference to that piece in the same change: its row in the Courses table here, ADR text naming it, hub table rows, feed entries and links. Then run `uv run build.py` and `uv run build.py --check` (both must exit 0).
+
+Page types are permanent infrastructure, not purge targets: course pages (`<course>/index.html` and `<course>/lessons/*.html`), answer and verdict pages (`answers/answer-*.html` and `answers/verify-*.html`, including `noindex` handling), and the generator, shell and style support for them stay even when no pieces of a type exist today. Missing pieces are not bloat; never delete a page type's code, rules or docs because its directory is empty.
 
 ## Working rules
 
