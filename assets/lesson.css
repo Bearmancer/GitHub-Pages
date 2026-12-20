@@ -830,22 +830,66 @@ figure.diagram.mega .el {
 	paint-order: stroke;
 }
 
-figure.diagram.mega .e-acq { stroke: var(--d-neutral); stroke-width: 3; }
-figure.diagram.mega .e-ren { stroke: var(--d3); }
-figure.diagram.mega .e-jv { stroke: var(--d7); stroke-width: 3; }
-figure.diagram.mega .e-tm { stroke: var(--d6); stroke-dasharray: 9 3 2 3; }
-figure.diagram.mega .e-lic { stroke: var(--d4); stroke-dasharray: 7 4; }
-figure.diagram.mega .e-riv { stroke: var(--d8); stroke-dasharray: 3 3; stroke-width: 3; }
-figure.diagram.mega .e-fmt { stroke: var(--d2); stroke-dasharray: 2 4; stroke-width: 3; stroke-linecap: round; }
-figure.diagram.mega .e-spin { stroke: var(--ink-soft); stroke-dasharray: 1 5; stroke-width: 2.4; stroke-linecap: round; }
-figure.diagram.mega .mk-acq { fill: var(--d-neutral); }
-figure.diagram.mega .mk-ren { fill: var(--d3); }
-figure.diagram.mega .mk-jv { fill: var(--d7); }
-figure.diagram.mega .mk-tm { fill: var(--d6); }
-figure.diagram.mega .mk-lic { fill: var(--d4); }
-figure.diagram.mega .mk-riv { fill: var(--d8); }
-figure.diagram.mega .mk-fmt { fill: var(--d2); }
-figure.diagram.mega .mk-spin { fill: var(--ink-soft); }
+figure.diagram.mega .e-acq {
+	stroke: var(--d-neutral);
+	stroke-width: 3;
+}
+figure.diagram.mega .e-ren {
+	stroke: var(--d3);
+}
+figure.diagram.mega .e-jv {
+	stroke: var(--d7);
+	stroke-width: 3;
+}
+figure.diagram.mega .e-tm {
+	stroke: var(--d6);
+	stroke-dasharray: 9 3 2 3;
+}
+figure.diagram.mega .e-lic {
+	stroke: var(--d4);
+	stroke-dasharray: 7 4;
+}
+figure.diagram.mega .e-riv {
+	stroke: var(--d8);
+	stroke-dasharray: 3 3;
+	stroke-width: 3;
+}
+figure.diagram.mega .e-fmt {
+	stroke: var(--d2);
+	stroke-dasharray: 2 4;
+	stroke-width: 3;
+	stroke-linecap: round;
+}
+figure.diagram.mega .e-spin {
+	stroke: var(--ink-soft);
+	stroke-dasharray: 1 5;
+	stroke-width: 2.4;
+	stroke-linecap: round;
+}
+figure.diagram.mega .mk-acq {
+	fill: var(--d-neutral);
+}
+figure.diagram.mega .mk-ren {
+	fill: var(--d3);
+}
+figure.diagram.mega .mk-jv {
+	fill: var(--d7);
+}
+figure.diagram.mega .mk-tm {
+	fill: var(--d6);
+}
+figure.diagram.mega .mk-lic {
+	fill: var(--d4);
+}
+figure.diagram.mega .mk-riv {
+	fill: var(--d8);
+}
+figure.diagram.mega .mk-fmt {
+	fill: var(--d2);
+}
+figure.diagram.mega .mk-spin {
+	fill: var(--ink-soft);
+}
 
 figure.diagram.mega .legbox {
 	fill: var(--paper);

@@ -9,7 +9,9 @@
 	"toml": {},
 	"yaml": {},
 	"pwsh": {},
-	"ruff": {},
+	"ruff": {
+		"indentStyle": "tab"
+	},
 	"malva": {},
 	"markup": {},
 	"includes": [
