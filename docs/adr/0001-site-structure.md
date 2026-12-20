@@ -11,7 +11,7 @@ The site publishes independent pieces (courses, findings, verdicts) that must st
 ## Decision
 
 - Each published piece lives in its own top-level directory (for example `kant-ethics/`), or as a page under `answers/` for short findings and verdicts.
-- The root `index.html` is the hub that links every piece. Search-excluded verdict pages (`<meta name="robots" content="noindex">`) are deliberately kept off the hub and out of the site index; they are served by direct link.
+- The root `index.html` is the hub that links every piece. Search-excluded verdict pages (`<meta name="robots" content="noindex">`) are deliberately kept off the hub and out of the feed (`assets/course-index.js`); they are served by direct link.
 - Shared styles and scripts live in `assets/`; pieces do not copy them. `assets/shell.js` renders the shared A-bar header and its font list from `assets/course-index.js`; pages keep only an empty `<header class="A-bar"></header>` mount point.
 - The pages are the only source of truth. `uv run build.py` generates the hub tables and `assets/course-index.js`, the one site feed behind every topic and chapter picker; neither is edited by hand, and pieces carry no manifest of their own.
 - The generator reads a piece's name from its `<h1>`, its hub section from `<meta name="subject">` (`Other` when absent), and chapter order from lesson filenames (`01-ch1-slug.html`).

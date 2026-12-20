@@ -105,7 +105,7 @@ def broken_links() -> list[str]:
 
 def stale_courses() -> list[str]:
     text = read(ROOT / "CLAUDE.md")
-    match = re.search(r"^## Courses\n(.*?)(?=^## )", text, re.M | re.S)
+    match = re.search(r"^## Courses\n(.*?)(?=^## |\Z)", text, re.M | re.S)
     if not match:
         return ["CLAUDE.md: missing Courses section"]
     listed = set(re.findall(r"^\|\s*`([^`/]+)/`", match[1], re.M))
