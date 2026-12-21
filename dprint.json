@@ -39,8 +39,7 @@
 	"excludes": [
 		"**/*-lock.json",
 		"**/node_modules",
-		"**/__pycache__",
-		"**/.venv"
+		"**/__pycache__"
 	],
 	"plugins": [
 		"npm:@dprint/typescript@0.96.1",
