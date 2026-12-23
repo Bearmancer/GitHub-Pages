@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en" data-size="M">
+	<head>
+		<meta charset="utf-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<meta name="subject" content="Philosophy">
+		<script>
+		try {
+			var t = localStorage.getItem("theme");
+			if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+		} catch (e) {}
+		</script>
+		<title>Plato</title>
+		<link rel="stylesheet" href="../assets/lesson.css">
+	</head>
+	<body>
+		<header class="A-bar"></header>
+		<h1>Plato</h1>
+		<table class="hub-table numbered">
+			<tr>
+				<th>#</th>
+				<th>Title</th>
+			</tr>
+			<tr id="ch1">
+				<td>1</td>
+				<td><a href="lessons/0001-from-elenchus-to-the-forms.html">From Elenchus to the Forms</a></td>
+			</tr>
+			<tr id="ch2">
+				<td>2</td>
+				<td><a href="lessons/0002-corpus-and-the-long-shadow.html">The Corpus and the Long Shadow</a></td>
+			</tr>
+		</table>
+		<p class="index-extras"><a href="reference/glossary.html">Glossary</a></p>
+		<script src="../assets/course-index.js"></script>
+		<script src="../assets/shell.js"></script>
+	</body>
+</html>
