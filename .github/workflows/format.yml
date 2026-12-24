@@ -34,3 +34,5 @@ jobs:
                     git commit -am "style: dprint fmt"
                     git push
                   fi
+            - name: Check for stale output and broken links
+              run: python3 build.py --check
