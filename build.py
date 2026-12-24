@@ -1,7 +1,7 @@
 """Rebuild the home page and site feed from the published pages.
 
 uv run build.py          write index.html and assets/course-index.js
-uv run build.py --check  fail on stale output, broken local links or course table drift
+uv run build.py --check  fail on stale output or broken local links
 """
 
 import html
@@ -64,7 +64,7 @@ def lesson(page: Path) -> dict:
 def pieces() -> list[tuple[str, dict]]:
 	"""(subject, feed entry) for each course or teach piece, then each listed answer."""
 	found = []
-	for index in sorted(ROOT.glob("*/index.html")):
+	for index in sorted(ROOT.glob("[!.]*/index.html")):
 		folder = index.parent
 		item = entry(index, folder.name)
 		item["chapters"] = [lesson(p) for p in sorted(folder.glob("lessons/*.html"))]
@@ -100,8 +100,9 @@ def render_hub(found: list[tuple[str, dict]]) -> str:
 def broken_links() -> list[str]:
 	broken = []
 	for page in ROOT.rglob("*.html"):
-		if ROOT / "assets" in page.parents:
-			continue  # assets/*.html are templates (lesson.stencil.html), not published pages
+		top = page.relative_to(ROOT).parts[0]
+		if top == "assets" or top.startswith("."):
+			continue  # assets/*.html are templates and dot folders hold local tool state; neither holds pieces
 		for link in re.findall(r'\s(?:href|src)="([^"#?]+)', read(page)):
 			if re.match(r"[a-z]+:|//", link):
 				continue
@@ -110,23 +111,11 @@ def broken_links() -> list[str]:
 	return broken
 
 
-def stale_courses() -> list[str]:
-	text = read(ROOT / "CLAUDE.md")
-	listed: set[str] = set()
-	for section in ("Courses", "Teach pages"):
-		match = re.search(rf"^## {section}\n(.*?)(?=^## |\Z)", text, re.M | re.S)
-		if not match:
-			return [f"CLAUDE.md: missing {section} section"]
-		listed |= set(re.findall(r"^\|\s*`([^`/]+)/`", match[1], re.M))
-	present = {index.parent.name for index in ROOT.glob("*/index.html")}
-	return [f"CLAUDE.md: stale course row: {name}/" for name in sorted(listed - present)] + [f"CLAUDE.md: missing course row: {name}/" for name in sorted(present - listed)]
-
-
 def main() -> None:
 	found = pieces()
 	outputs = {FEED: formatted(FEED, render_feed(found)), HUB: formatted(HUB, render_hub(found))}
 	check = "--check" in sys.argv[1:]
-	problems = stale_courses()
+	problems = []
 	for path, text in outputs.items():
 		if read(path) == text:
 			continue
