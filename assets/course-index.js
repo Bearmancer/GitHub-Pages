@@ -44,6 +44,20 @@ window.COURSE_INDEX = [
 		}],
 	},
 	{
+		"id": "plato",
+		"label": "Plato",
+		"href": "plato/index.html",
+		"chapters": [{
+			"id": "ch1",
+			"label": "1 · From Elenchus to the Forms",
+			"href": "plato/lessons/0001-from-elenchus-to-the-forms.html",
+		}, {
+			"id": "ch2",
+			"label": "2 · The Corpus and the Long Shadow",
+			"href": "plato/lessons/0002-corpus-and-the-long-shadow.html",
+		}],
+	},
+	{
 		"id": "the-soph-family",
 		"label": "The Soph Family",
 		"href": "the-soph-family/index.html",
