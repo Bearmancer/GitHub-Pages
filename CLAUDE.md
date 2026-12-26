@@ -1,6 +1,6 @@
 # bearmancer.github.io
 
-A static GitHub Pages site of independent pieces: courses, teach pieces and answers. A push to `master` publishes it.
+A static GitHub Pages site of independent pieces: courses, teach pieces and answers. A push to `main` publishes it.
 
 Before adding, renaming, removing or restructuring a piece, or touching the generator, read `docs/adr/0001-site-structure.md`: it defines the page types, the filenames the generator parses and what a removal takes with it.
 
