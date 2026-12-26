@@ -28,4 +28,4 @@ Default triage label names, in Fibery's `Dev/Labels`. See `docs/agents/triage-la
 
 ### Domain docs
 
-Single-context: decisions in `docs/adr/`, the next one numbered `NNNN-slug.md`. See `docs/agents/domain.md`.
+Single-context: decisions in `docs/adr/`, the next one numbered `NNNN-slug.md`. A changed decision rewrites its ADR and every doc that states it. See `docs/agents/domain.md`.
