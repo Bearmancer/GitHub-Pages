@@ -44,6 +44,20 @@ window.COURSE_INDEX = [
 		}],
 	},
 	{
+		"id": "piano-tuning",
+		"label": "Why a piano can never be perfectly in tune",
+		"href": "piano-tuning/index.html",
+		"chapters": [{
+			"id": "ch1",
+			"label": "1 · What makes two notes sound in tune",
+			"href": "piano-tuning/lessons/01-ch1-what-makes-two-notes-sound-in-tune.html",
+		}, {
+			"id": "ch2",
+			"label": "2 · Why pure fifths never add up to octaves",
+			"href": "piano-tuning/lessons/02-ch2-why-pure-fifths-never-add-up-to-octaves.html",
+		}],
+	},
+	{
 		"id": "plato",
 		"label": "Plato",
 		"href": "plato/index.html",
