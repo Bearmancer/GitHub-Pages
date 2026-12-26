@@ -1,5 +1,4 @@
 # Local agent and tool state (never published)
-.omc/
 .agents/
 .codegraph/
 
